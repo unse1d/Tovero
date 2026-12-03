@@ -1,0 +1,356 @@
+
+/* Цветовая палитра приложения */
+:root {
+    --background: #f5f7f2;
+    --primary: #315b3b;
+    --accent: #53845b;
+    --text: #294632;
+    --muted: #718075;
+    --white: #ffffff;
+    --border: #dce5d8;
+    --light-green: #e7eddf;
+}
+
+/* Общие настройки */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Шапка приложения */
+header {
+    padding: 20px 16px;
+    text-align: center;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Основное содержимое */
+main {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* Приветственная карточка */
+.welcome {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 24px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+}
+
+.welcome h2 {
+    margin: 0 0 12px;
+    font-size: 26px;
+}
+
+.welcome h2::before {
+    content: "☀️ ";
+}
+
+.welcome p {
+    margin: 0;
+    line-height: 1.5;
+    color: #dce8d8;
+}
+
+/* Заголовок разделов */
+.section-title {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+/* Сетка карточек */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Карточки разделов */
+.menu button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 145px;
+    padding: 16px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    cursor: pointer;
+
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+/* Реакция карточки на наведение */
+.menu button:hover {
+    background-color: var(--light-green);
+    transform: translateY(-2px);
+}
+
+.menu button:active {
+    transform: scale(0.97);
+}
+
+/* Содержимое карточек */
+.menu-icon {
+    font-size: 28px;
+}
+
+.menu-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.menu-description {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* График работы правления */
+.schedule {
+    background-color: var(--light-green);
+    padding: 18px;
+    border-radius: 16px;
+}
+
+.schedule h2 {
+    font-size: 17px;
+    margin: 0 0 16px;
+}
+
+.schedule h2::before {
+    content: "🕒 ";
+}
+
+.schedule p {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* Кнопка возврата на главную */
+.back-button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    color: var(--accent);
+}
+
+/* Информационные карточки */
+.info-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.info-card p {
+    margin: 0;
+}
+
+/* Отступ после графика работы */
+.schedule {
+    margin-bottom: 16px;
+}
+
+/* Заголовки информационных карточек */
+.info-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+/* Списки внутри карточек */
+.info-card ul {
+    padding-left: 20px;
+    margin: 12px 0;
+}
+
+.info-card li {
+    margin-bottom: 8px;
+}
+
+
+/* Карточки вопросов и ответов */
+.faq-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+/* Заголовок вопроса */
+.faq-card summary {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* Открытая карточка */
+.faq-card[open] {
+    border-color: var(--accent);
+}
+
+.faq-card[open] summary {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Текст ответа */
+.faq-card p,
+.faq-card ul {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Кнопка быстрого перехода */
+.text-link {
+    background: none;
+    border: none;
+    padding: 6px 0;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Важное объявление */
+.news-important {
+    border-left: 4px solid var(--accent);
+}
+
+/* Категория объявления */
+.news-label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Дата и дополнительная информация */
+.news-date {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* Сумма взноса */
+.news-amount {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+
+/* Нижняя панель навигации */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 500px;
+
+    display: flex;
+    justify-content: space-around;
+    gap: 6px;
+
+    background-color: var(--white);
+    border-top: 1px solid var(--border);
+    border-radius: 16px 16px 0 0;
+    padding: 8px 12px;
+
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+    z-index: 100;
+}
+
+/* Кнопки нижней панели */
+.nav-button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    background: none;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 4px;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Активная кнопка */
+.nav-button.active {
+    background-color: var(--light-green);
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.nav-button:hover {
+    background-color: var(--light-green);
+}
+
+/* Чтобы панель не перекрывала содержимое */
+main {
+    padding-bottom: 100px;
+}

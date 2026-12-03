@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СТ «Солнышко»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>СТ «Солнышко»</h1>
+        <p>Информационная система товарищества</p>
+    </header>
+
+    <main>
+        <div id="home-page" class="page">
+        <section class="welcome">
+            <h2>Добро пожаловать!</h2>
+            <p>Всё о нашем товариществе в одном месте</p>
+        </section>
+
+        
+<h2 class="section-title">Основные разделы</h2>
+
+<nav class="menu">
+    <button onclick="showPage('documents-page')">
+        <span class="menu-icon">📁</span>
+        <span class="menu-title">Документы</span>
+        <span class="menu-description">Собрания и сметы</span>
+    </button>
+
+    <button onclick="showPage('information-page')">
+        <span class="menu-icon">ℹ️</span>
+        <span class="menu-title">Информация</span>
+        <span class="menu-description">Правление и услуги</span>
+    </button>
+
+    <button onclick="showPage('faq-page')">
+        <span class="menu-icon">💬</span>
+        <span class="menu-title">Вопросы и ответы</span>
+        <span class="menu-description">Полезная информация</span>
+    </button>
+
+    <button onclick="showPage('news-page')">
+        <span class="menu-icon">📢</span>
+        <span class="menu-title">Объявления</span>
+        <span class="menu-description">Новости товарищества</span>
+    </button>
+</nav>
+
+
+        <section class="schedule">
+            <h2>График работы правления</h2>
+            <p>Вторник: 16:00–19:00</p>
+            <p>Воскресенье: 14:00–17:00</p>
+        </section>
+        </div>
+
+<section id="documents-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('home-page')">
+        ← На главную
+    </button>
+
+    <h2>Документы</h2>
+    <p>Документы общих собраний товарищества</p>
+
+    
+    <nav class="menu">
+        <button onclick="showPage('meeting-2027-page')">
+            <span class="menu-icon">📁</span>
+            <span class="menu-title">Собрание 2027</span>
+        </button>
+
+        <button onclick="showPage('meeting-2026-page')">
+            <span class="menu-icon">📁</span>
+            <span class="menu-title">Собрание 2026</span>
+        </button>
+    </nav>
+
+</section>
+
+<!-- Документы собрания 2027 года -->
+<section id="meeting-2027-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('documents-page')">
+        ← Документы
+    </button>
+
+    <h2>Собрание 2027</h2>
+
+    <div class="info-card">
+        <p>Документы собрания пока не загружены.</p>
+    </div>
+
+</section>
+
+<!-- Документы собрания 2026 года -->
+<section id="meeting-2026-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('documents-page')">
+        ← Документы
+    </button>
+
+    <h2>Собрание 2026</h2>
+
+    <nav class="menu">
+        <button onclick="showPage('estimate-page')">
+            <span class="menu-icon">📄</span>
+            <span class="menu-title">Смета</span>
+            <span class="menu-description">Членские взносы на 2026 год</span>
+        </button>
+    </nav>
+
+</section>
+
+<!-- Страница сметы -->
+<section id="estimate-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('meeting-2026-page')">
+        ← Собрание 2026
+    </button>
+
+    <h2>Смета на 2026 год</h2>
+
+    <div class="info-card">
+        <p>Файл сметы пока не загружен.</p>
+    </div>
+
+</section>
+
+
+<!-- Раздел информации -->
+<section id="information-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('home-page')">
+        ← На главную
+    </button>
+
+    <h2>Информация</h2>
+    <p>Полезная информация о товариществе</p>
+
+    
+<nav class="menu">
+
+    <button onclick="showPage('board-page')">
+        <span class="menu-icon">👥</span>
+        <span class="menu-title">Правление</span>
+        <span class="menu-description">График работы и приём</span>
+    </button>
+
+    <button onclick="showPage('organizations-page')">
+        <span class="menu-icon">🏢</span>
+        <span class="menu-title">Организации</span>
+        <span class="menu-description">Обслуживающие организации</span>
+    </button>
+
+    <button onclick="showPage('services-page')">
+        <span class="menu-icon">🛠️</span>
+        <span class="menu-title">Услуги</span>
+        <span class="menu-description">Помощь на участке</span>
+    </button>
+
+    <button onclick="showPage('offers-page')">
+        <span class="menu-icon">🧺</span>
+        <span class="menu-title">Предложения</span>
+        <span class="menu-description">Товары от садоводов</span>
+    </button>
+
+</nav>
+
+
+</section>
+
+
+<!-- Правление -->
+<section id="board-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('information-page')">
+        ← Информация
+    </button>
+
+    <h2>Правление</h2>
+
+    <section class="schedule">
+        <h2>График приёма председателя</h2>
+        <p>Вторник: 16:00–19:00</p>
+        <p>Воскресенье: 14:00–17:00</p>
+    </section>
+
+    <div class="info-card">
+        <h3>Вступление в товарищество</h3>
+
+        <p>Необходимые документы:</p>
+
+        <ul>
+            <li>Заявление о вступлении</li>
+            <li>Согласие на обработку персональных данных</li>
+            <li>Копия выписки из ЕГРН на земельный участок</li>
+            <li>Копия паспорта</li>
+        </ul>
+
+        <p>
+            Документы можно предоставить председателю
+            в часы приёма или отправить почтой России.
+            Заявление и согласие на обработку персональных
+            данных можно заполнить в правлении.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Контактная информация</h3>
+        <p>Контактные данные пока не добавлены.</p>
+    </div>
+
+</section>
+
+<!-- Организации -->
+<section id="organizations-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('information-page')">
+        ← Информация
+    </button>
+
+    <h2>Организации</h2>
+
+    <p>Организации, обслуживающие товарищество</p>
+
+    <div class="info-card">
+        <h3>🌐 Интернет-провайдер</h3>
+        <p>Информация о провайдере пока не добавлена.</p>
+    </div>
+
+</section>
+
+
+<!-- Услуги -->
+<section id="services-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('information-page')">
+        ← Информация
+    </button>
+
+    <h2>Услуги</h2>
+    <p>Услуги для жителей товарищества</p>
+
+    <nav class="menu">
+
+        <button onclick="showPage('septic-page')">
+            <span class="menu-icon">🚛</span>
+            <span class="menu-title">Ассенизаторы</span>
+            <span class="menu-description">Откачка септиков</span>
+        </button>
+
+        <button onclick="showPage('land-page')">
+            <span class="menu-icon">🌱</span>
+            <span class="menu-title">На земле</span>
+            <span class="menu-description">Обработка участков</span>
+        </button>
+
+    </nav>
+
+</section>
+
+<!-- Ассенизаторы -->
+<section id="septic-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('services-page')">
+        ← Услуги
+    </button>
+
+    <h2>Ассенизаторы</h2>
+
+    <div class="info-card">
+        <h3>🚛 Откачка септиков</h3>
+        <p>Контактные данные исполнителей пока не добавлены.</p>
+    </div>
+
+</section>
+
+<!-- Работы на земле -->
+<section id="land-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('services-page')">
+        ← Услуги
+    </button>
+
+    <h2>На земле</h2>
+
+    <div class="info-card">
+        <h3>🌱 Вспашка земли</h3>
+        <p>Контактные данные исполнителей пока не добавлены.</p>
+    </div>
+
+</section>
+
+
+<!-- Предложения -->
+<section id="offers-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('information-page')">
+        ← Информация
+    </button>
+
+    <h2>Предложения</h2>
+    <p>Товары и предложения от жителей товарищества</p>
+
+    <nav class="menu">
+
+        <button onclick="showPage('products-page')">
+            <span class="menu-icon">🍎</span>
+            <span class="menu-title">Продукты</span>
+            <span class="menu-description">Продукты питания</span>
+        </button>
+
+    </nav>
+
+</section>
+
+<!-- Продукты -->
+<section id="products-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('offers-page')">
+        ← Предложения
+    </button>
+
+    <h2>Продукты</h2>
+    <p>Категории продуктов</p>
+
+    <nav class="menu">
+
+        <button onclick="showPage('garden-products-page')">
+            <span class="menu-icon">🥕</span>
+            <span class="menu-title">Со своего огорода</span>
+            <span class="menu-description">Овощи, фрукты и ягоды</span>
+        </button>
+
+    </nav>
+
+</section>
+
+<!-- Продукты со своего огорода -->
+<section id="garden-products-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('products-page')">
+        ← Продукты
+    </button>
+
+    <h2>Со своего огорода</h2>
+    <p>Продукты, выращенные жителями товарищества</p>
+
+    <div class="info-card">
+        <h3>🥔 Картофель</h3>
+        <p>Предложения продавцов пока не добавлены.</p>
+    </div>
+
+</section>
+
+<!-- Часто задаваемые вопросы -->
+<section id="faq-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('home-page')">
+        ← На главную
+    </button>
+
+    <h2>Вопросы и ответы</h2>
+    <p>Ответы на частые вопросы жителей товарищества</p>
+
+    <details class="faq-card">
+        <summary>Где можно ознакомиться с документами по новому собранию?</summary>
+        <p>Раздел «Документы» → «Собрание 2027».</p>
+        <button class="text-link" onclick="showPage('meeting-2027-page')">
+            Перейти к документам →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Где можно увидеть смету членских взносов на 2026 год?</summary>
+        <p>Раздел «Документы» → «Собрание 2026» → «Смета».</p>
+        <button class="text-link" onclick="showPage('estimate-page')">
+            Перейти к смете →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Какие целевые взносы на 2026 год утверждены собранием?</summary>
+        <p>
+            Общим собранием в 2026 году утверждён целевой
+            взнос на ямочный ремонт дорог в размере
+            6 000 рублей за один земельный участок.
+        </p>
+    </details>
+
+    <details class="faq-card">
+        <summary>Когда принимает председатель в правлении?</summary>
+        <p>Вторник: 16:00–19:00.</p>
+        <p>Воскресенье: 14:00–17:00.</p>
+        <button class="text-link" onclick="showPage('board-page')">
+            Перейти в раздел «Правление» →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Что нужно, чтобы стать членом товарищества?</summary>
+        <p>Необходимо подготовить следующие документы:</p>
+        <ul>
+            <li>Заявление о вступлении</li>
+            <li>Согласие на обработку персональных данных</li>
+            <li>Копия выписки из ЕГРН на земельный участок</li>
+            <li>Копия паспорта</li>
+        </ul>
+        <p>
+            Документы можно предоставить председателю
+            в часы приёма или отправить почтой России.
+            Заявление и согласие можно заполнить в правлении.
+        </p>
+        <button class="text-link" onclick="showPage('board-page')">
+            Подробнее →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Где узнать телефон для вызова ассенизаторской машины?</summary>
+        <p>Раздел «Информация» → «Услуги» → «Ассенизаторы».</p>
+        <button class="text-link" onclick="showPage('septic-page')">
+            Перейти к услугам →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Какой провайдер обслуживает товарищество?</summary>
+        <p>Раздел «Информация» → «Организации».</p>
+        <button class="text-link" onclick="showPage('organizations-page')">
+            Перейти к организациям →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Куда выбросить старый диван?</summary>
+        <p>
+            Крупногабаритный мусор вывозится со специально
+            оборудованных площадок. В нашем товариществе
+            такой площадки нет.
+        </p>
+        <p>
+            Рекомендуется вывезти крупногабаритные отходы
+            на ближайшую оборудованную площадку в Тюмени.
+        </p>
+    </details>
+
+    <details class="faq-card">
+        <summary>Проблемы с соседями — куда обращаться?</summary>
+        <p>
+            Вы можете обратиться к председателю товарищества,
+            подготовив заявление с описанием проблемной ситуации.
+            Председатель подскажет, можно ли решить вопрос
+            внутри товарищества или необходимо обратиться
+            в другие инстанции.
+        </p>
+        <button class="text-link" onclick="showPage('board-page')">
+            Перейти в раздел «Правление» →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Кто продаёт картошку в нашем товариществе?</summary>
+        <p>
+            Раздел «Информация» → «Предложения» →
+            «Продукты» → «Со своего огорода».
+        </p>
+        <button class="text-link" onclick="showPage('garden-products-page')">
+            Посмотреть предложения →
+        </button>
+    </details>
+
+    <details class="faq-card">
+        <summary>Кто может помочь с вспашкой земли?</summary>
+        <p>Раздел «Информация» → «Услуги» → «На земле».</p>
+        <button class="text-link" onclick="showPage('land-page')">
+            Перейти к услугам →
+        </button>
+    </details>
+
+</section>
+
+
+<!-- Объявления -->
+<section id="news-page" class="page" hidden>
+
+    <button class="back-button" onclick="showPage('home-page')">
+        ← На главную
+    </button>
+
+    <h2>Объявления</h2>
+    <p>Новости и важные события товарищества</p>
+
+    <article class="info-card news-important">
+
+        <div class="news-label">
+            📌 Важная информация
+        </div>
+
+        <h3>Целевой взнос на ремонт дорог</h3>
+
+        <div class="news-date">2026 год</div>
+
+        <p>
+            Общим собранием утверждён целевой взнос
+            на ямочный ремонт дорог.
+        </p>
+
+        <div class="news-amount">6 000 ₽</div>
+
+        <p class="news-date">
+            За один земельный участок
+        </p>
+
+    </article>
+
+    <article class="info-card">
+
+        <div class="news-label">
+            📢 Информация правления
+        </div>
+
+        <h3>График приёма председателя</h3>
+
+        <p>Вторник: 16:00–19:00</p>
+        <p>Воскресенье: 14:00–17:00</p>
+
+        <button class="text-link" onclick="showPage('board-page')">
+            Подробнее →
+        </button>
+
+    </article>
+
+</section>
+
+
+
+</main>
+
+<!-- Нижняя панель навигации -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-button active" id="nav-home"
+            onclick="showPage('home-page')">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M3 10 L12 3 L21 10 V21 H3 Z"/>
+            <path d="M9 21 V14 H15 V21"/>
+        </svg>
+
+        <span>Главная</span>
+    </button>
+
+    <button class="nav-button" id="nav-documents"
+            onclick="showPage('documents-page')">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M3 7 V5 H9 L12 8 H21 V20 H3 Z"/>
+        </svg>
+
+        <span>Документы</span>
+    </button>
+
+    <button class="nav-button" id="nav-information"
+            onclick="showPage('information-page')">
+
+        <svg class="nav-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11 V17"/>
+            <circle cx="12" cy="7.5" r="0.5"/>
+        </svg>
+
+        <span>Информация</span>
+    </button>
+
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
