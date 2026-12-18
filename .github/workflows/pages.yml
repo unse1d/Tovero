@@ -1,0 +1,61 @@
+name: Tovero Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tovero-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Configure API origin
+        env:
+          TOVERO_API_URL: ${{ vars.TOVERO_API_URL }}
+        run: |
+          python3 - <<'PYTHON'
+          import ipaddress
+          import json
+          import os
+          import re
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          origin = os.environ.get("TOVERO_API_URL", "").strip()
+          if not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/?", origin):
+              raise SystemExit("В Variables задайте TOVERO_API_URL в формате https://host без пути и параметров.")
+          url = urlsplit(origin)
+          host = url.hostname.rstrip(".")
+          if not host or host == "localhost" or host.endswith(".localhost") or url.port == 0:
+              raise SystemExit("Для MAX нужен внешний HTTPS-адрес API.")
+          try:
+              address = ipaddress.ip_address(host)
+          except ValueError:
+              address = None
+          if address is not None and not address.is_global:
+              raise SystemExit("Для MAX нужен публичный адрес, доступный с телефона.")
+          Path("frontend/config.js").write_text(
+              "window.TOVERO_API = " + json.dumps(origin.rstrip("/")) + ";\n", encoding="utf-8"
+          )
+          PYTHON
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./frontend
+      - id: deployment
+        uses: actions/deploy-pages@v4

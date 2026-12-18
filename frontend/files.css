@@ -1,0 +1,123 @@
+/* Дополнения к исходным стилям только для длинного содержимого, файлов и ошибок. */
+.info-card, .faq-card, .section-title, header, .schedule, main h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.menu button { overflow-wrap: break-word; }
+@media (max-width: 364px) {
+    .menu button { min-width: 0; overflow-wrap: anywhere; }
+    .menu button > span { max-width: 100%; }
+}
+#status:not(:empty) { padding: 14px 0; color: var(--text); }
+#status .text-link { display: block; }
+.file-meta { font-size: 13px; color: var(--muted); }
+.file-actions {
+    display: flex;
+    container-type: inline-size;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 6px;
+}
+.file-actions .text-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 0;
+    font: bold clamp(12px, 3.35cqi, 14px)/18px Arial, sans-serif;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+}
+.file-actions a::after { content: "↗"; margin-left: 3px; }
+@container (max-width: 349px) {
+    .info-card .file-actions:has(a) .text-link {
+        flex: 1;
+        max-width: 7.8em;
+        font-size: clamp(12px, 4.5cqi, 14px);
+    }
+    .info-card .file-actions a::after { display: none; }
+}
+.file-message { font-size: 14px; }
+.file-message:not(:empty) { margin-top: 8px; }
+[hidden] { display: none !important; }
+
+/* Просмотр занимает всю область мини-приложения, независимо от ширины main. */
+html:has(.pdf-viewer[open]) { overflow: hidden; }
+.pdf-viewer[open] {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    color: var(--text);
+    background: var(--white);
+}
+#pdf-name {
+    margin: 0 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 15px;
+}
+.pdf-tools, .pdf-group, .pdf-close { display: flex; align-items: center; justify-content: center; }
+.pdf-tools { grid-column: 2; grid-row: 1; gap: 16px; padding: 4px 0; }
+.pdf-tools button {
+    min-width: 40px;
+    min-height: 40px;
+    border: 0;
+    background: transparent;
+    border-radius: 10px;
+    color: var(--primary);
+    font: 22px Arial, sans-serif;
+    cursor: pointer;
+}
+.pdf-group, .pdf-tools .pdf-close { background: var(--background); border-radius: 10px; }
+.pdf-tools button:enabled:hover { background: var(--light-green); }
+.pdf-group button:disabled { opacity: .4; cursor: default; }
+.pdf-group .pdf-fit, .pdf-info {
+    min-width: 54px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+}
+.pdf-group .pdf-fit:disabled { opacity: 1; }
+.pdf-scroll {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    background: var(--background);
+    border-block: 1px solid var(--border);
+}
+.pdf-scroll canvas { display: block; margin: 0 auto; }
+.pdf-scroll p, .pdf-viewer .file-message { text-align: center; margin: 12px; }
+.pdf-viewer .file-actions, .pdf-viewer .file-message { grid-column: 1 / -1; }
+.pdf-viewer .file-actions { justify-content: center; gap: 16px; margin: 0; padding: 2px 6px; }
+.pdf-viewer .file-message:empty { display: none; }
+@media (max-width: 630px) {
+    .pdf-viewer[open] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    }
+    #pdf-name { margin-block: 8px; }
+    .pdf-tools { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 4px 10px; padding: 0 0 6px; }
+    .pdf-viewer .file-actions { gap: 0 12px; }
+    .pdf-viewer .text-link { font-size: 13px; }
+}
+@media (max-width: 359px) {
+    .pdf-tools { column-gap: 5px; }
+    .pdf-group button { min-width: 36px; }
+    .pdf-group .pdf-fit, .pdf-info { min-width: 50px; }
+}

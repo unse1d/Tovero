@@ -49,18 +49,22 @@ main {
     padding: 16px;
 }
 
-/* Приветственная карточка */
+/* Приветствие на главной */
 .welcome {
+    position: relative;
+    overflow: hidden;
+    overflow-wrap: anywhere;
     background-color: var(--primary);
     color: var(--white);
-    padding: 24px;
+    padding: clamp(16px, 5vw, 24px);
     border-radius: 18px;
     margin-bottom: 24px;
 }
 
 .welcome h2 {
     margin: 0 0 12px;
-    font-size: 26px;
+    padding-right: 36px;
+    font-size: clamp(18px, 5.6vw, 26px);
 }
 
 .welcome h2::before {
@@ -72,6 +76,28 @@ main {
     line-height: 1.5;
     color: #dce8d8;
 }
+
+.welcome-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.welcome-close:hover, .welcome-close:focus-visible {
+    background: rgb(255 255 255 / 15%);
+}
+
+.welcome-close:focus-visible { outline: 2px solid currentColor; }
+#home-page > .section-title { margin-top: 0; }
 
 /* Заголовок разделов */
 .section-title {
@@ -87,11 +113,20 @@ main {
     margin-bottom: 24px;
 }
 
+#root-menu {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#root-menu button {
+    min-height: clamp(96px, 14vh, 128px);
+}
+
 /* Карточки разделов */
 .menu button {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
     gap: 10px;
     min-height: 145px;
     padding: 16px;
@@ -100,7 +135,7 @@ main {
     border: 1px solid var(--border);
     border-radius: 16px;
 
-    text-align: left;
+    text-align: center;
     font-family: inherit;
     color: var(--text);
     cursor: pointer;
@@ -348,6 +383,19 @@ main {
 
 .nav-button:hover {
     background-color: var(--light-green);
+}
+
+@media (max-width: 400px) {
+    .bottom-nav {
+        padding-inline: 4px;
+        gap: 2px;
+    }
+
+    .nav-button {
+        flex-basis: auto;
+        padding-inline: 2px;
+        font-size: clamp(11px, 3.2vw, 12px);
+    }
 }
 
 /* Чтобы панель не перекрывала содержимое */
